@@ -1,0 +1,159 @@
+/* --- GENEL AYARLAR --- */
+* {
+    box-sizing: border-box; /* Kutuların taşmasını engeller */
+}
+
+body {
+    background-color: #101010; /* Koyu arka plan (Dark Mode) */
+    color: white;
+    font-family: 'Segoe UI', sans-serif; /* Okunaklı yazı tipi */
+    margin: 0;
+    height: 100vh; /* Ekranın tamamını kapla */
+    display: flex;
+    justify-content: center; /* Yatay ortala */
+    align-items: center;     /* Dikey ortala */
+    overflow: hidden;        /* Kaydırma çubuklarını gizle */
+    text-align: center;
+}
+
+/* Sayfa Kutusu */
+.container {
+    width: 90%;
+    max-width: 500px; /* Tabletlerde çok yayılmasın */
+    padding: 20px;
+    transition: opacity 0.5s ease; /* Yumuşak geçiş efekti */
+}
+
+/* Gizleme/Gösterme Sınıfları */
+.gizli {
+    display: none !important;
+    opacity: 0;
+}
+
+.aktif {
+    display: block;
+    opacity: 1;
+}
+
+/* Yazı Stilleri */
+h1 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.buyuk-yazi {
+    color: #ff6b81;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.final-yazi {
+    color: #7bed9f;
+    font-size: 1.8rem;
+    font-weight: bold;
+    line-height: 1.5;
+    text-shadow: 0 0 10px rgba(123, 237, 159, 0.5);
+}
+
+/* --- BUTON AYARLARI --- */
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px; /* Yuvarlak köşeler */
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.1s; /* Tıklama efekti hızı */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3); /* Hafif gölge */
+}
+
+button:active {
+    transform: scale(0.95); /* Tıklayınca hafif küçülme hissi */
+}
+
+/* Renk Sınıfları */
+.yesil-btn { background-color: #2ed573; color: white; }
+.kirmizi-btn { background-color: #ff4757; color: white; }
+
+/* İlk Ekrandaki Ayrık Butonlar */
+.ayrik-buton-grubu {
+    position: relative;
+    width: 100%;
+    height: 120px; /* Butonların hareket alanı */
+    margin-top: 20px;
+}
+
+#kacan-btn {
+    position: absolute;
+    left: 10%; /* Sol tarafta başlar */
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #ffa502; /* Turuncu */
+    color: black;
+    z-index: 100; /* Her zaman en üstte */
+}
+
+#hayir-btn {
+    position: absolute;
+    right: 10%; /* Sağ tarafta durur */
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: #ff4757; /* Kırmızı */
+    color: white;
+}
+
+.buton-grubu-dikey {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+/* --- VİDEO VE MEDYA AYARLARI (DÜZELTİLDİ) --- */
+.medya-kutusu {
+    width: 100%;
+    height: 60vh; /* Ekranın %60'ı kadar yükseklik */
+    background-color: #000; /* Kenarda boşluk kalırsa siyah görünsün */
+    border-radius: 15px;
+    overflow: hidden;
+    margin-top: 20px;
+    box-shadow: 0 5px 20px rgba(255, 255, 255, 0.1);
+    
+    /* Videoyu tam ortaya hizalamak için */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+video, img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* ÖNEMLİ: Videoyu kesmeden sığdırır */
+}
+
+/* --- OVERLAY (SORU EKRANLARI) --- */
+/* Videonun üzerine gelen siyah şeffaf katman */
+.overlay {
+    background: rgba(0, 0, 0, 0.9); /* %90 siyahlık */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    
+    z-index: 20; /* Videonun üstünde durması için */
+    border-radius: 15px;
+}
+
+.overlay h2 {
+    margin-bottom: 30px;
+    font-size: 1.5rem;
+}

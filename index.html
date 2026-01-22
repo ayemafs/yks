@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Betül'ün Hedefi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="sayfa1" class="container aktif">
+        <h1>Betül, bugün yeterince ders çalıştığını düşünüyor musun?</h1>
+        <div class="ayrik-buton-grubu">
+            <button id="kacan-btn">Evet</button>
+            <button id="hayir-btn" onclick="sayfa2yeGec()">Hayır</button>
+        </div>
+    </div>
+
+    <div id="sayfa2" class="container gizli">
+        <h1 class="buyuk-yazi">KALK DERS ÇALIŞ!</h1>
+        <div class="medya-kutusu">
+            <video id="video1" playsinline>
+                <source src="video1.mp4" type="video/mp4">
+            </video>
+        </div>
+        
+        <div id="izledin-mi-sorusu" class="gizli overlay">
+            <h2>İzlediysen gidelim?</h2>
+            <div class="buton-grubu">
+                <button onclick="basaSar()">Hayır izlemedim</button>
+                <button onclick="sayfa3eGec()">Evet izledim</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="sayfa3" class="container gizli">
+        <h1>Karar senin Betül...</h1>
+        <div class="buton-grubu-dikey">
+            <button onclick="sayfa4eGec()" class="yesil-btn">Kalkıyorum</button>
+            <button onclick="polisUyarisi()" class="kirmizi-btn">Hayır kalkmıyorum</button>
+        </div>
+    </div>
+
+    <div id="sayfa4" class="container gizli">
+        <div class="medya-kutusu">
+            <video id="video2" playsinline>
+                <source src="video2.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div id="hazirlik-sorusu" class="gizli overlay">
+            <h2>Hazırsan yeni kısıma geçiyoruz</h2>
+            <button onclick="finalGecis()" class="yesil-btn">Hazırım</button>
+        </div>
+    </div>
+
+    <div id="sayfa5" class="container gizli">
+        <h1 class="final-yazi">İyi derslerrrr<br>Kolay gelsin<br>MARMARA HUKUK ⚖️</h1>
+        <div class="medya-kutusu">
+            <img src="foto.jpg" alt="Marmara Hukuk Motivasyon">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
